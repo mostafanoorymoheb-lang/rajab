@@ -1,5 +1,5 @@
 // Offline copy of the app: serve the saved files, refresh them from the network in the background.
-const CACHE = 'rajab-202612131253';
+const CACHE = 'rajab-202612131257';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(new Request(f, {cache: 'reload'})).then(r => { if (r.ok) return c.put(f, r); })))));
